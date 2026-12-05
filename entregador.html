@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entregador · Brasa Viva</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
+<link rel="stylesheet" href="sistema.css?v=20261123b">
+</head>
+<body>
+<div class="en">
+  <header class="en__top">
+    <img src="img/logo.png" alt="">
+    <div><b id="hello">Olá, entregador</b><small>Brasa Viva · área do entregador</small></div>
+    <span class="chip chip--ok en__online">● Online</span>
+    <button class="en__sair" id="sair" type="button">Sair</button>
+  </header>
+
+  <div class="en__map">
+    <div id="map" aria-label="Mapa das entregas"></div>
+    <!-- navegação curva a curva -->
+    <div class="nv" id="navBar" hidden aria-live="polite">
+      <div class="nv__main">
+        <span class="nv__ic" id="nvIc"></span>
+        <div class="nv__txt"><b id="nvDist">--</b><span id="nvAct"></span><strong id="nvRua"></strong></div>
+      </div>
+      <div class="nv__then" id="nvThen" hidden><span>em seguida</span><span class="nv__ic nv__ic--sm" id="nvThenIc"></span><small id="nvThenTxt"></small></div>
+    </div>
+    <div class="nv__speed" id="nvSpeed" hidden><b>0</b><small>km/h</small></div>
+    <button class="nv__recenter" id="nvRecenter" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 21 12 17 4 21z"/></svg>Centralizar</button>
+    <div class="nvb" id="navBottom" hidden>
+      <div class="nvb__row">
+        <button class="nvb__btn" id="stopNav" type="button" aria-label="Sair da rota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="nvb__eta"><b id="nvEta">--:--</b><span id="nvLeft">-- min • --</span></div>
+        <a class="nvb__btn nvb__btn--wa" id="nvWa" href="#" target="_blank" rel="noopener" aria-label="Falar com o cliente no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.1z"/><path d="M9 9.5c.3 2 2.3 4.1 4.5 4.6l1.2-1.1 1.8.9c-.3 1.2-1.3 1.8-2.5 1.6-3-.5-5.6-3.1-6-6-.2-1.2.4-2.2 1.6-2.5l.9 1.8z"/></svg></a>
+      </div>
+      <small class="nvb__to" id="nvTo"></small>
+      <div class="nvb__arrive" id="nvArrive" hidden>
+        <small id="nvArriveTo"></small>
+        <button class="btn btn--ok btn--wide" id="nvDone" type="button">Pedido entregue</button>
+      </div>
+    </div>
+    <button class="en__recenter" id="recenter" type="button" aria-label="Centralizar no mapa"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  </div>
+
+  <section class="en__list" aria-label="Entregas">
+    <div class="en__tabs" role="tablist">
+      <button type="button" role="tab" class="is-on" data-tab="entregas">Entregas</button>
+      <button type="button" role="tab" data-tab="historico">Histórico</button>
+    </div>
+    <div id="tabEntregas">
+    <h2><span>Entregas <span class="muted" id="count" style="font:700 14px var(--ui)"></span></span><label class="switch" title="Na apresentação, a moto anda sozinha pela rota"><input type="checkbox" id="simul" checked><i></i>Moto anda sozinha (demo)</label></h2>
+    <div id="list"></div>
+    </div>
+    <div id="tabHist" hidden></div>
+  </section>
+</div>
+<section class="login" id="login" aria-label="Entrar">
+  <form class="login__card" id="loginForm" novalidate>
+    <img src="img/logo.png" alt="Brasa Viva">
+    <p class="login__kick">Brasa Viva</p>
+    <h1>Área do entregador</h1>
+    <label class="field"><span>Quem é você?</span><select name="ent" id="loginEnt"></select></label>
+    <label class="field"><span>Senha</span><input name="senha" type="password" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="current-password"><small class="field__err"></small></label>
+    <button class="btn btn--main btn--wide" type="submit">Entrar</button>
+    <p class="login__hint">Demonstração: a senha do Carlos é <b>1234</b>. Novos entregadores são cadastrados no painel, em Ajustes.</p>
+  </form>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
+<script src="data.js?v=20261123b"></script>
+<script src="shared.js?v=20261123b"></script>
+<script src="entregador.js?v=20261123b"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel · Brasa Viva</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sistema.css?v=20261123b">
+</head>
+<body>
+<div class="pn">
+  <aside class="side">
+    <div class="side__brand"><img src="img/logo.png" alt=""><div><b>Brasa Viva</b><small>Painel da loja</small></div></div>
+    <nav class="nav" aria-label="Seções do painel">
+      <button class="is-on" data-v="pedidos"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Pedidos<span class="badge" id="badge" hidden>0</span></button>
+      <button data-v="faturamento"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Faturamento</button>
+      <button data-v="cardapio"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Cardápio</button>
+      <button data-v="ausentes"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4l4 4M21 4l-4 4"/></svg>Clientes ausentes</button>
+      <button data-v="ajustes"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"/></svg>Ajustes</button>
+    </nav>
+    <div class="side__foot">
+      <div class="store" id="store"></div>
+      <a href="entregador.html" target="cdp_entregador">Abrir aba do entregador →</a>
+      <a href="index.html?motion=1" target="cdp_cliente">Abrir cardápio do cliente →</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- PEDIDOS -->
+    <section class="view" id="v-pedidos">
+      <div class="main__head">
+        <div><h1>Pedidos de hoje</h1><p id="pedSum">Os pedidos novos chegam aqui com aviso sonoro.</p></div>
+        <button class="btn btn--ghost btn--sm" id="soundBtn" type="button">🔔 Ativar som de aviso</button>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- FATURAMENTO -->
+    <section class="view" id="v-faturamento" hidden>
+      <div class="main__head"><div><h1>Faturamento</h1><p>Só pedidos concluídos entram na conta. Cancelados ficam de fora.</p></div></div>
+      <div class="periods" id="periods">
+        <button data-p="hoje" class="is-on">Hoje</button>
+        <button data-p="7d">7 dias</button>
+        <button data-p="mes">Mês atual</button>
+        <button data-p="mesant">Mês passado</button>
+        <button data-p="tudo">Desde o início</button>
+        <span class="range"><span>De</span><input type="date" id="dFrom"><span>até</span><input type="date" id="dTo"><button data-p="custom" id="applyRange">Filtrar</button></span>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel2">
+        <div class="card"><h3 id="chartTitle">Vendas por dia</h3><div class="chart" id="chart"></div></div>
+        <div class="card"><h3>Pratos que mais saem</h3><ol class="rank" id="rank"></ol>
+          <h3 style="margin-top:18px">Como o cliente pagou</h3><div id="payMix"></div>
+          <h3 style="margin-top:18px">Entrega x Retirada</h3><div id="modeMix"></div></div>
+      </div>
+      <p class="demo-note" style="margin-top:14px">Demonstração: inclui um histórico de pedidos de exemplo dos últimos meses. Os pedidos feitos agora entram somando.</p>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="view" id="v-cardapio" hidden>
+      <div class="main__head">
+        <div><h1>Cardápio</h1><p>Mudou aqui, muda na hora no cardápio do cliente. Toque num prato para editar.</p></div>
+        <button class="btn btn--main" id="newItem" type="button">+ Novo prato</button>
+      </div>
+      <div class="mtools"><input type="search" id="mSearch" placeholder="Buscar prato…"><select id="mCat"></select></div>
+      <div id="mlist"></div>
+    </section>
+
+    <!-- CLIENTES AUSENTES -->
+    <section class="view" id="v-ausentes" hidden>
+      <div class="main__head"><div><h1>Clientes ausentes</h1><p id="ausSum">Clientes que não pedem há mais de 1 mês. Mande uma mensagem e traga eles de volta.</p></div></div>
+      <div class="aus" id="aus"></div>
+      <p class="demo-note" style="margin-top:14px">Aparecem só os clientes que autorizaram receber promoções no WhatsApp (LGPD). A mensagem abre no WhatsApp da loja, sem custo.</p>
+    </section>
+
+    <!-- AJUSTES -->
+    <section class="view" id="v-ajustes" hidden>
+      <div class="main__head"><div><h1>Ajustes</h1><p>Configurações da loja.</p></div></div>
+      <div class="card" style="max-width:560px">
+        <form id="cfgForm">
+          <label class="field"><span>Loja</span><select name="status"><option value="auto">Automático (18h às 00h)</option><option value="aberto">Aberta agora</option><option value="fechado">Fechada agora</option></select></label>
+          <div class="row2">
+            <label class="field"><span>Tempo para aceitar o pedido</span><select name="aceiteMin"><option value="1">1 minuto (demonstração)</option><option value="3">3 minutos</option><option value="5">5 minutos</option><option value="8">8 minutos</option><option value="10">10 minutos</option></select></label>
+            <label class="field"><span>Taxa de entrega (R$)</span><input name="taxa" type="number" min="0" step="0.5"></label>
+          </div>
+          <div class="ents">
+            <div class="ents__head"><span>Entregadores</span><button class="btn btn--ghost btn--sm" id="addEnt" type="button">+ Cadastrar entregador</button></div>
+            <div id="entList"></div>
+          </div>
+          <button class="btn btn--main" type="submit">Salvar ajustes</button>
+        </form>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <p class="demo-note" style="margin:0 0 10px">Demonstração: apaga os pedidos feitos na apresentação (mantém o histórico de exemplo).</p>
+        <button class="btn btn--ghost btn--sm" id="resetDemo" type="button">Limpar pedidos da demonstração</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="dlg" id="itemDlg"></dialog>
+<dialog class="dlg" id="msgDlg"></dialog>
+<dialog class="dlg" id="entDlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js?v=20261123b"></script>
+<script src="shared.js?v=20261123b"></script>
+<script src="painel.js?v=20261123b"></script>
+</body>
+</html>

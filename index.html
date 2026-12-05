@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa Viva Burger · Cardápio</title>
+<meta name="description" content="Cardápio online da Brasa Viva Burger (marca fictícia, projeto de portfólio). Peça pelo celular e pague com Pix ou cartão.">
+<meta name="theme-color" content="#fffbf5">
+<link rel="icon" href="img/logo.png">
+<script>if(/[?&]motion=1/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},2500)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Yellowtail&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css?v=20261123b">
+<link rel="stylesheet" href="claro.css?v=20261123e">
+</head>
+<body>
+<a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+<header class="top" id="top">
+  <svg class="lights" id="lights" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="top__bar wrap">
+    <a class="brand" href="#top" aria-label="Brasa Viva, início">
+      <img src="img/logo.png" alt="" width="52" height="52">
+      <span class="brand__txt"><b>Brasa Viva</b><span id="status" class="status">Burger</span></span>
+    </a>
+    <div class="top__acts"><button class="conta" id="btnConta" type="button" aria-label="Entrar com o WhatsApp"></button>
+    <button class="mypedidos" id="btnPedidos" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Meus pedidos</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- CARDÁPIO -->
+  <section class="view view--cardapio is-on" id="cardapio" aria-label="Cardápio">
+    <div class="intro wrap">
+      <div class="ib" id="ib" role="img" aria-label="Hambúrguer se montando: pão, alface, tomate, cebola roxa, bacon, carne, queijo e o pão de cima">
+        <div class="ib__plate"></div>
+        <div class="ib__fogo" id="ibFogo"></div>
+        <div class="ib__shadow"></div>
+        <div class="ib__stack">
+          <img class="ib__lay" src="img/hamburguer/1-pao-baixo.webp" alt="" data-lift="0" data-sq="0.92" style="left:8.01%;top:70.46%;width:80.25%;height:29.51%">
+          <img class="ib__lay" src="img/hamburguer/2-alface.webp" alt="" data-lift="-9" data-sq="0.6" style="left:0%;top:61.81%;width:100%;height:19.37%">
+          <img class="ib__lay" src="img/hamburguer/3-tomate.webp" alt="" data-lift="-20.15" data-sq="0.45" style="left:10.05%;top:57.34%;width:77.38%;height:10.8%">
+          <img class="ib__lay" src="img/hamburguer/4-cebola.webp" alt="" data-lift="-34.71" data-sq="0.45" style="left:16.87%;top:54.73%;width:72.13%;height:6.59%">
+          <img class="ib__lay" src="img/hamburguer/5-bacon.webp" alt="" data-lift="-38.16" data-sq="0.5" style="left:2.15%;top:44.65%;width:93.75%;height:19.5%">
+          <img class="ib__lay" src="img/hamburguer/6-carne.webp" alt="" data-lift="-64.26" data-sq="0.88" style="left:8.73%;top:31.28%;width:79.25%;height:20.29%">
+          <img class="ib__lay" src="img/hamburguer/7-queijo.webp" alt="" data-lift="-71.69" data-sq="0.72" style="left:12.44%;top:26.37%;width:75.13%;height:16.86%">
+          <img class="ib__lay" src="img/hamburguer/8-pao-cima.webp" alt="" data-lift="-87.71" data-sq="0.96" style="left:6.46%;top:0%;width:84.25%;height:35.84%">
+        </div>
+      </div>
+      <div class="intro__txt">
+      <p class="intro__script">o cardápio da Brasa</p>
+      <h1 class="intro__title">Escolha, pague e receba em casa.</h1>
+      <p class="intro__sub">Peça pelo celular, receba em casa ou retire no balcão. Pague com Pix ou cartão.</p>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar: picanha, pizza, gin…" autocomplete="off" aria-label="Buscar no cardápio">
+      </label>
+      </div>
+    </div>
+
+    <div class="feat" aria-label="Destaques da casa">
+      <h2 class="feat__title wrap">Destaques da casa</h2>
+      <div class="feat__row" id="feat"></div>
+    </div>
+
+    <nav class="cats" id="cats" aria-label="Categorias"><div class="cats__track wrap" id="catsTrack"></div></nav>
+
+    <div class="layout wrap">
+      <div class="menu" id="menu"></div>
+      <aside class="side" id="side" aria-label="Seu pedido"></aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot wrap">
+  <img src="img/logo.png" alt="" width="44" height="44">
+  <p>Brasa Viva Burger · marca fictícia · projeto de portfólio</p>
+  <p>Delivery todos os dias, das 18h às 00h · <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(00) 00000-0000</a></p>
+  <p class="foot__demo">Protótipo de demonstração. Pagamentos são simulados.</p>
+</footer>
+
+<!-- barra de acompanhar o pedido -->
+<button class="trackbar" id="trackbar" type="button" hidden></button>
+
+<!-- barra do pedido (celular) -->
+<button class="cartbar" id="cartbar" hidden>
+  <span class="cartbar__count" id="cartbarCount">0</span>
+  <span class="cartbar__label">Ver pedido</span>
+  <span class="cartbar__total" id="cartbarTotal">R$ 0,00</span>
+</button>
+
+<!-- folha do item -->
+<dialog class="sheet" id="itemSheet" aria-labelledby="itemTitle"></dialog>
+<!-- pedido / checkout -->
+<dialog class="sheet sheet--tall" id="orderSheet" aria-label="Seu pedido"></dialog>
+<!-- meus pedidos -->
+<dialog class="sheet sheet--tall" id="pedidosSheet" aria-label="Meus pedidos"></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
+<script src="data.js?v=20261123b"></script>
+<script src="shared.js?v=20261123b"></script>
+<script src="login.js?v=20261123e"></script>
+<script src="app.js?v=20261123b"></script>
+<script src="fogo.js?v=20261123b"></script>
+<script src="montagem.js?v=20261123b"></script>
+<script src="motion-menu.js?v=20261123b"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* Cardápio de demonstração da Brasa Viva Burger (marca fictícia, projeto de portfólio).
+   Preços em reais. Erros de digitação corrigidos. `confirmar: true` marca itens cujo nome
+   ou descrição estava ilegível no PDF e precisa ser confirmado com a casa. */
+
+const PIZZA_TAMANHOS = [
+  { id: 'M', label: 'Média · 30cm', price: 45.5 },
+  { id: 'G', label: 'Grande · 35cm', price: 58.5 },
+  { id: 'F', label: 'Família · 40cm', price: 65.5 },
+];
+const BORDAS = [
+  { id: 'calabresa-catupiry', label: 'Borda de calabresa com catupiry' },
+  { id: 'catupiry', label: 'Borda de catupiry' },
+  { id: 'cheddar', label: 'Borda de cheddar' },
+  { id: 'cream-cheese', label: 'Borda de cream cheese' },
+];
+const BORDA_PRECO = { M: 8, G: 12, F: 14 };
+
+const pizzaTrad = (id, name, desc, extra = {}) => ({ id, name, desc, sizes: PIZZA_TAMANHOS, bordas: true, ...extra });
+
+window.CARDAPIO = {
+  casa: {
+    nome: 'Brasa Viva',
+    sub: 'Burger',
+    endereco: 'Rua Exemplo, 123 · Centro · Itapecuru-Mirim – MA',
+    horario: 'Todos os dias, das 18h às 00h',
+    abre: 18, fecha: 24,
+    whatsapp: '5500000000000',
+    whatsappLabel: '(00) 00000-0000',
+    instagram: 'brasavivaburger',
+    kids: '',
+  },
+  bordaPreco: BORDA_PRECO,
+  bordas: BORDAS,
+  secoes: [
+    {
+      id: 'refeicoes', nome: 'Refeições', casa: 'Da Cozinha', nota: 'Servem 2 pessoas', img: 'img/cat/refeicoes.jpg',
+      itens: [
+        { id: 'file-parmegiana', name: 'Filé à Parmegiana', desc: 'Acompanha arroz branco e fritas.', price: 110, confirmar: true },
+        { id: 'file-napolitano', name: 'Filé Napolitano', desc: 'Filé com tomate fresco e queijo.', price: 99, confirmar: true },
+        { id: 'picanha-pedra', name: 'Picanha na Pedra', desc: 'Acompanha arroz biro-biro, salada verde e farofa.', price: 120 },
+        { id: 'picanha-allgot', name: 'Picanha Allgot', desc: 'Acompanha arroz branco, salada verde e farofa.', price: 129, confirmar: true },
+        { id: 'carne-sol-norte', name: 'Carne de Sol do Norte', desc: 'Acompanha arroz de feijão verde, salada verde e farofa.', price: 129, confirmar: true },
+        { id: 'pescada-gratinada', name: 'Pescada Gratinada', desc: 'Com molho especial. Acompanha arroz branco e fritas.', price: 128 },
+        { id: 'tilapia-florentina', name: 'Tilápia Florentina', desc: 'Acompanha arroz branco e salada verde.', price: 110 },
+      ],
+    },
+    {
+      id: 'gratinados', nome: 'Gratinados', casa: 'Da Cozinha', nota: 'Servem 2 pessoas · acompanham arroz branco e farofa', img: 'img/cat/gratinados.jpg',
+      itens: [
+        { id: 'escondidinho-carne-seca', name: 'Escondidinho de Carne Seca', desc: 'Carne seca com purê de macaxeira e catupiry.', price: 86 },
+        { id: 'escondidinho-frango', name: 'Escondidinho de Frango', desc: 'Frango desfiado com purê de macaxeira e catupiry.', price: 79 },
+        { id: 'camarao-gratinado', name: 'Camarão Gratinado', desc: 'Camarão gratinado com molho especial branco e catupiry.', price: 128 },
+        { id: 'camarao-internacional', name: 'Camarão Internacional', desc: 'Arroz cremoso, ervilhas, presunto, molho branco, gratinado com queijos e batata palha.', price: 99,
+          sizes: [{ id: '2', label: '2 pessoas', price: 99 }, { id: '4', label: '4 pessoas', price: 149 }] },
+      ],
+    },
+    {
+      id: 'panelinhas', nome: 'Panelinhas', casa: 'Da Cozinha', nota: 'Para 2 ou 4 pessoas',
+      itens: [
+        { id: 'panelinha-nordestina', name: 'Panelinha Nordestina', desc: 'Especial de carne seca.', price: 75, sizes: [{ id: '2', label: '2 pessoas', price: 75 }, { id: '4', label: '4 pessoas', price: 158 }] },
+        { id: 'panelinha-goiana', name: 'Panelinha Goiana', desc: 'Especial de frango.', price: 68, sizes: [{ id: '2', label: '2 pessoas', price: 68 }, { id: '4', label: '4 pessoas', price: 98 }], confirmar: true },
+        { id: 'panelinha-brasileira', name: 'Panelinha Brasileira', desc: 'Especial de carne seca e linguiça.', price: 66, sizes: [{ id: '2', label: '2 pessoas', price: 66 }, { id: '4', label: '4 pessoas', price: 108 }] },
+      ],
+    },
+    {
+      id: 'petiscos', nome: 'Petiscaria', casa: 'Na Brasa', nota: 'Porções pra dividir', img: 'img/cat/petiscos.jpg',
+      itens: [
+        { id: 'selecao-pasteis', name: 'Seleção de Pastéis', desc: '15 unidades: queijo, carne e frango com catupiry.', price: 43.8 },
+        { id: 'pasteis-carne', name: 'Pastéis de Carne', desc: '9 unidades.', price: 24.5 },
+        { id: 'pasteis-queijo', name: 'Pastéis de Queijo', desc: '8 unidades.', price: 24.5 },
+        { id: 'pasteis-camarao', name: 'Pastéis de Camarão', desc: '8 unidades.', price: 28.9 },
+        { id: 'pasteis-bacalhau', name: 'Pastéis de Bacalhau', desc: '8 unidades.', price: 28.9 },
+        { id: 'pasteis-mistos', name: 'Pastéis Mistos', desc: '8 unidades, 2 de cada sabor.', price: 28.9 },
+        { id: 'dadinho-tapioca', name: 'Dadinho de Tapioca', desc: 'Com queijo.', price: 18.9 },
+        { id: 'batata-sertao', name: 'Batata Sertão 400g', desc: 'Batata, carne de sol desfiada, queijo coalho e cheddar.', price: 35.5 },
+        { id: 'batata-tradicional', name: 'Batata Frita Tradicional 400g', img: 'img/cat/petiscos.jpg', desc: '', price: 15.5 },
+        { id: 'macaxeira-frita', name: 'Macaxeira Frita 400g', desc: '', price: 15.5 },
+        { id: 'macaxeira-carne', name: 'Macaxeira com Carne', desc: 'Fritas com carne de sol desfiada, queijo e cebola.', price: 35.5 },
+        { id: 'torresmo', name: 'Torresmo da Casa', desc: 'Feijão tropeiro e couve crispy.', price: 36 },
+        { id: 'arrumadinho-tripinha', name: 'Arrumadinho de Tripinha', desc: 'Farofa corada e vinagrete.', price: 36 },
+        { id: 'camarao-por-do-sol', name: 'Camarão Pôr do Sol', desc: 'Camarão recheado com catupiry, empanado, com molho especial de mostarda dijon e mel.', price: 69.8 },
+        { id: 'camarao-alho-oleo', name: 'Camarão ao Alho e Óleo', desc: '', price: 54.5 },
+        { id: 'isca-peixe', name: 'Isca de Peixe', desc: 'Tilápia ou pescada.', price: 49.9, choices: { label: 'Peixe', opts: ['Tilápia', 'Pescada'] } },
+        { id: 'isca-frango', name: 'Isca de Frango à Milanesa', desc: '', price: 34.9 },
+        { id: 'calabresa-acebolada', name: 'Calabresa Acebolada com Fritas', desc: '', price: 34.5 },
+        { id: 'tabua-frios', name: 'Tábua de Frios', desc: '', price: 49.9 },
+      ],
+    },
+    {
+      id: 'espetinhos', nome: 'Espetinhos na Brasa', casa: 'Na Brasa', nota: 'Acompanham vinagrete e farofa', img: 'img/cat/espetinhos.jpg',
+      itens: [
+        { id: 'esp-file-queijo', name: 'Filé com Queijo', price: 25.5 },
+        { id: 'esp-alcatra', name: 'Alcatra', price: 22.5 },
+        { id: 'esp-frango-bacon', name: 'Frango com Bacon', price: 25.5 },
+        { id: 'esp-coracao', name: 'Coração de Frango', desc: '15 unidades.', price: 23.9 },
+        { id: 'esp-queijo-coalho', name: 'Queijo Coalho', desc: 'Sem vinagrete e farofa.', price: 23.5 },
+        { id: 'esp-linguica-apimentada', name: 'Linguiça Apimentada', desc: '1 unidade.', price: 8.9 },
+        { id: 'esp-picanha', name: 'Picanha', img: 'img/cat/espetinhos.jpg', price: 26.9 },
+        { id: 'esp-pao-alho', name: 'Pão de Alho', desc: '1 unidade.', price: 7.9 },
+        { id: 'esp-toscana-picanha', name: 'Linguiça Toscana e Picanha', price: 21.9 },
+        { id: 'esp-frango', name: 'Espetinho de Frango', price: 22.5 },
+        { id: 'esp-suino-bbq', name: 'Espeto Suíno com Molho Barbecue', price: 25.5 },
+      ],
+    },
+    {
+      id: 'chapas', nome: 'Chapas', casa: 'Na Brasa', nota: 'Porções generosas pra dividir', img: 'img/cat/chapas.jpg',
+      itens: [
+        { id: 'chapa-picanha', name: 'Chapa de Picanha', img: 'img/cat/chapas.jpg', desc: '400g de tiras de picanha, 300g de macaxeira frita, cebola e queijo parmesão.', price: 65.5 },
+        { id: 'chapa-carne-sol', name: 'Chapa de Carne de Sol', desc: '400g de tiras de carne de sol de filé, 300g de macaxeira frita, cebola e queijo coalho.', price: 65.5 },
+        { id: 'chapa-contra-file', name: 'Chapa de Contra Filé', desc: '400g de tiras de contra filé, 300g de macaxeira frita, cebola, mix de pimentões e tomate.', price: 65.5 },
+        { id: 'porco-passarinho', name: 'Porco a Passarinho', desc: 'Cubos suínos crocantes, acompanha molho barbecue.', price: 46.5 },
+        { id: 'chapa-file-frango', name: 'Filé de Frango', desc: '400g de tiras de filé de frango com tomates, cebolas douradas e fritas.', price: 46.5 },
+        { id: 'frango-passarinho', name: 'Frango a Passarinho', desc: '700g de frango crocante com flocos de alho.', price: 46.5 },
+      ],
+    },
+    {
+      id: 'pedras', nome: 'Pedras', casa: 'Na Brasa', nota: 'Pra dividir com a turma', img: 'img/cat/pedras.jpg',
+      itens: [
+        { id: 'pedra-mista', name: 'Pedra Mista', desc: '400g de frango a passarinho, 2 pães de alho, 2 linguiças apimentadas e 2 linguiças toscanas.', price: 84.9 },
+        { id: 'pedra-democratica', name: 'Pedra Democrática', desc: '300g de coração de frango, 300g de carne de sol, 2 linguiças apimentadas e 300g de batata frita.', price: 84.5 },
+        { id: 'pedra-file-fritas', name: 'Filé com Fritas', desc: '400g de filé mignon, 300g de batata frita, queijo parmesão e molho malbec.', price: 69.9 },
+        { id: 'pedra-oriente', name: 'Pedra do Oriente', desc: '300g de filezinho bovino, 300g de filezinho de frango, legumes e 2 pães de alho.', price: 65.5 },
+      ],
+    },
+    {
+      id: 'caldos', nome: 'Caldos', casa: 'Na Brasa', nota: 'Copo de 250ml', img: 'img/cat/caldos.jpg',
+      itens: [
+        { id: 'caldo-macaxeira', name: 'Macaxeira com Carne Seca', desc: '250ml.', price: 13 },
+        { id: 'caldo-camarao', name: 'Caldo de Camarão', desc: '250ml.', price: 13 },
+      ],
+    },
+    {
+      id: 'acompanhamentos', nome: 'Acompanhamentos', casa: 'Na Brasa', nota: 'Extras pra completar', img: 'img/cat/acompanhamentos.jpg',
+      itens: [
+        { id: 'arroz-carreteiro', name: 'Arroz Carreteiro', price: 14.5 },
+        { id: 'arroz-biro', name: 'Arroz Biro-biro', price: 14.8 },
+        { id: 'arroz-baiao', name: 'Arroz Baião de Dois', price: 13.9 },
+        { id: 'arroz-brocolis', name: 'Arroz de Brócolis', price: 13.8 },
+        { id: 'arroz-grega', name: 'Arroz à Grega', price: 14.9 },
+        { id: 'arroz-branco', name: 'Arroz Branco', price: 9.9 },
+        { id: 'arroz-cuxa', name: 'Arroz de Cuxá 250g', price: 14.9 },
+        { id: 'farofa-banana', name: 'Farofa com Banana', price: 12.5 },
+        { id: 'farofa-ovos', name: 'Farofa de Ovos', price: 12.9 },
+        { id: 'salada-maionese', name: 'Salada de Maionese', price: 12.5 },
+        { id: 'salada-verde', name: 'Salada Verde', price: 9.9 },
+      ],
+    },
+    {
+      id: 'burgers', nome: 'Hambúrgueres', casa: 'Burgers da Casa', nota: 'Pão brioche e blend da casa', img: 'img/cat/burgers.jpg',
+      itens: [
+        { id: 'black-love', name: 'Black Brasa', img: 'img/cat/burgers.jpg', desc: 'Blend de 180g grelhado ao seu ponto, cebola caramelizada, bacon, muito cheddar cream e maionese no pão australiano.', price: 27.5, ponto: true },
+        { id: 'kant-love', name: 'Kant Love', desc: 'Pão brioche, blend de 160g, queijo mussarela, cebola caramelizada, bacon crocante e molho da casa.', price: 28.5, ponto: true },
+        { id: 'maxiburger', name: 'Maxiburger', desc: 'Pão brioche, 2 blends de 160g, 2 fatias de mussarela, bacon e molho da casa.', price: 38.5, ponto: true },
+        { id: 'burger-canto', name: 'Burger Brasa Viva', desc: 'Pão brioche, blend de 160g, sour cream, geleia de pimenta, bacon em cubos e molho da casa.', price: 43.5, ponto: true },
+        { id: 'cheese-burger', name: 'Cheese Burger', desc: 'Blend de 160g, queijo mussarela, molho especial da casa e pão brioche selado na manteiga.', price: 24.5, ponto: true },
+        { id: 'cheese-bacon', name: 'Cheese Bacon', desc: 'Blend de 160g, cheddar e tiras de bacon crocante.', price: 24.5, ponto: true },
+        { id: 'cheese-salada', name: 'Cheese Salada', desc: 'Blend de 150g, queijo prato, alface americana, tomate, cebola roxa e pão brioche selado na manteiga.', price: 26.5, ponto: true },
+      ],
+    },
+    {
+      id: 'smash', nome: 'Smash Burgers', casa: 'Burgers da Casa', nota: 'Carne prensada na chapa, borda crocante', img: 'img/cat/smash.jpg',
+      itens: [
+        { id: 'cheddar-smash', name: 'Cheddar Smash', desc: 'Pão brioche, 2 smash de 65g, 2 fatias de cheddar e molho da casa.', price: 26.5 },
+        { id: 'double-smash', name: 'Double Smash Cheese', img: 'img/cat/smash.jpg', desc: 'Pão brioche, 2 smash de 65g, bacon crocante, cebola caramelizada e molho da casa.', price: 32.5 },
+        { id: 'oklahoma-smash', name: 'Oklahoma Smash', desc: 'Pão brioche, 3 smash de 65g, 3 fatias de cheddar e molho da casa.', price: 27.5 },
+        { id: 'premium-smash', name: 'Premium Smash', desc: 'Pão brioche, 3 smash de 65g, 3 fatias de cheddar, 3 de mussarela, geleia de pimenta, cebola caramelizada, bacon e molho da casa.', price: 34 },
+      ],
+    },
+    {
+      id: 'entradas-burger', nome: 'Pra Começar', casa: 'Burgers da Casa', nota: 'Antes do burger', img: 'img/cat/entradas.jpg',
+      itens: [
+        { id: 'nuggets', name: 'Nuggets', desc: 'Frango empanado com molho à sua escolha.', price: 16.5 },
+        { id: 'mussarela-sticks', name: 'Mussarela Sticks', desc: 'Tiras de mussarela temperadas e empanadas.', price: 20.5 },
+        { id: 'onion-rings', name: 'Onion Rings', desc: 'Anéis de cebola empanados.', price: 18.5 },
+        { id: 'fritas-picantes', name: 'Fritas Picantes', desc: '', price: 17.5 },
+      ],
+    },
+    {
+      id: 'pizzas', nome: 'Pizzas', casa: 'Pizzaria', nota: 'Todas levam mussarela na base · Média 30cm, Grande 35cm, Família 40cm', img: 'img/cat/pizzas.jpg',
+      grupos: ['Sabores tradicionais', 'Sabores especiais'],
+      itens: [
+        pizzaTrad('pz-atum', 'Atum', 'Atum sólido, mussarela, molho de tomate, cebolas e azeitonas.', { grupo: 0 }),
+        pizzaTrad('pz-baiana', 'Baiana', 'Calabresa moída, ovos, pimenta calabresa, cebola e parmesão.', { grupo: 0 }),
+        pizzaTrad('pz-calabresa', 'Calabresa Paulista', 'Calabresa fatiada e cebolas.', { grupo: 0 }),
+        pizzaTrad('pz-calabria', 'Calábria', 'Mussarela e calabresa fatiada.', { grupo: 0 }),
+        pizzaTrad('pz-frango', 'Frango Catupiry', 'Frango desfiado, mussarela, catupiry, milho verde e azeitonas.', { grupo: 0 }),
+        pizzaTrad('pz-marguerita', 'Marguerita', 'Mussarela, tomate, parmesão e folhas de manjericão.', { grupo: 0, img: 'img/cat/pizzas-mestre.jpg' }),
+        pizzaTrad('pz-toscana', 'Toscana', 'Toscana moída, ovos, catupiry, mussarela e folhas de manjericão.', { grupo: 0 }),
+        pizzaTrad('pz-siciliana', 'Siciliana', 'Mussarela, champignon e bacon crocante.', { grupo: 0 }),
+        pizzaTrad('pz-mussarela', 'Mussarela', 'Mussarela, molho de tomate e azeitonas.', { grupo: 0 }),
+        pizzaTrad('pz-portuguesa', 'Portuguesa', 'Mussarela, presunto, ovos, cebolas e azeitonas.', { grupo: 0 }),
+        pizzaTrad('pz-napolitana', 'Napolitana', 'Mussarela, tomate, parmesão e salsinha.', { grupo: 0 }),
+        pizzaTrad('pz-americana', 'Americana', 'Presunto, champignon, catupiry e bacon crocante.', { grupo: 1 }),
+        pizzaTrad('pz-carne-seca', 'Carne Seca', 'Carne de sol artesanal da casa, mussarela, catupiry, pimenta biquinho e cebolas.', { grupo: 1 }),
+        pizzaTrad('pz-gluglu', 'Gluglu', 'Peito de peru, mussarela e catupiry.', { grupo: 1 }),
+        pizzaTrad('pz-mister', 'Mister', 'Frango desfiado, mussarela, bacon crocante e parmesão.', { grupo: 1 }),
+        pizzaTrad('pz-palmito', 'Palmito', 'Palmito e mussarela.', { grupo: 1 }),
+        pizzaTrad('pz-peperoni', 'Peperoni', 'Mussarela, peperoni e parmesão.', { grupo: 1 }),
+        pizzaTrad('pz-pizzaiolo', 'Mio Pizzaiolo', 'Calabresa fatiada, palmito, ovos, bacon crocante e parmesão.', { grupo: 1 }),
+      ],
+    },
+    {
+      id: 'pizzas-mestre', nome: 'Sabores Especiais', casa: 'Pizzaria', nota: 'Tamanho único, 40cm', img: 'img/cat/pizzas-mestre.jpg',
+      itens: [
+        { id: 'pm-file-fritas', name: 'Filé com Fritas', desc: 'Filé, mussarela, fritas e catupiry.', price: 74.5, bordas: 'F' },
+        { id: 'pm-picanha-fritas', name: 'Picanha com Fritas', desc: 'Picanha, mussarela, fritas e catupiry.', price: 74.5, bordas: 'F' },
+        { id: 'pm-mestre', name: 'Pizza Especial da Casa', desc: 'Calabresa moída, carne seca, palmito, mussarela, cebola e pimenta doce.', price: 74.5, bordas: 'F' },
+        { id: 'pm-quatro-queijos', name: 'Quatro Queijos', desc: 'Mussarela, catupiry, provolone e parmesão.', price: 74.5, bordas: 'F' },
+        { id: 'pm-quatro-estacoes', name: 'Quatro Estações', desc: 'Frango desfiado, calabresa, carne seca, presunto, mussarela, cebola e azeitonas.', price: 74.5, bordas: 'F' },
+        { id: 'pm-calabresa-fritas', name: 'Calabresa com Fritas', desc: 'Calabresa, mussarela, fritas e cheddar.', price: 74.5, bordas: 'F' },
+        { id: 'pizza-metro', name: 'Pizza Metro 70×35cm', desc: 'Até 4 sabores, tradicionais ou especiais. Escreva os sabores na observação.', price: 148.5 },
+        { id: 'dobrada-napolitano', name: 'Pizza Dobrada Napolitano', desc: '', price: 24.5 },
+        { id: 'dobrada-calabresa', name: 'Pizza Dobrada Calabresa', desc: '', price: 24.5 },
+        { id: 'dobrada-frango', name: 'Pizza Dobrada Frango', desc: '', price: 24.5 },
+      ],
+    },
+    {
+      id: 'massas', nome: 'Massas', casa: 'Pizzaria', nota: 'Saem do forno da pizzaria', img: 'img/cat/massas.jpg',
+      itens: [
+        { id: 'lasanha-napolis', name: 'Lasanha Nápolis', img: 'img/cat/massas.jpg', desc: 'Molho, mussarela e presunto. Serve 2 pessoas.', price: 35.5 },
+        { id: 'lasanha-frango', name: 'Lasanha Frango Catupiry', desc: 'Frango, mussarela e catupiry. Serve 2 pessoas.', price: 42.8 },
+        { id: 'talharim-picanha', name: 'Talharim de Picanha', desc: '', price: 48.5 },
+        { id: 'espaguete-bolonhesa', name: 'Espaguete à Bolonhesa', desc: '', price: 48.5 },
+      ],
+    },
+    {
+      id: 'cervejas', nome: 'Cervejas Long Neck', casa: 'Bebidas', nota: 'Bem geladas', img: 'img/cat/cervejas.jpg', bebida: true,
+      itens: [
+        { id: 'heineken-ln', name: 'Heineken', price: 10 },
+        { id: 'stella-ln', name: 'Stella Artois', price: 10 },
+        { id: 'budweiser-ln', name: 'Budweiser', price: 10 },
+        { id: 'corona-ln', name: 'Corona', price: 10 },
+        { id: 'michelob-ln', name: 'Michelob Ultra', price: 10 },
+        { id: 'praya-ln', name: 'Praya', price: 10 },
+        { id: 'amstel-ultra-ln', name: 'Amstel Ultra', price: 10 },
+      ],
+    },
+    {
+      id: 'sem-alcool', nome: 'Sucos e Refrescos', casa: 'Bebidas', nota: 'Pra família toda', img: 'img/cat/sucos.jpg', bebida: true,
+      grupos: ['Sucos', 'Refrescos e água'],
+      itens: [
+        { id: 'suco-laranja', name: 'Suco de Laranja 300ml', img: 'img/cat/sucos.jpg', desc: 'Natural.', price: 12, grupo: 0 },
+        { id: 'suco-polpa', name: 'Suco de Polpa', desc: 'Escolha a fruta.', price: 9, grupo: 0,
+          choices: { label: 'Fruta', opts: ['Abacaxi', 'Abacaxi com hortelã', 'Acerola', 'Cajá', 'Cupuaçu', 'Goiaba', 'Graviola', 'Maracujá', 'Morango'] } },
+        { id: 'suco-tamarindo', name: 'Suco de Tamarindo', price: 8, grupo: 0 },
+        { id: 'soda-italiana', name: 'Soda Italiana', desc: 'Frutas vermelhas.', price: 12 },
+        { id: 'limonada-suica', name: 'Limonada Suíça', price: 12 },
+        { id: 'agua', name: 'Água Mineral 500ml', price: 4 },
+        { id: 'agua-gas', name: 'Água com Gás 500ml', price: 5 },
+        { id: 'fys', name: 'FYS', desc: 'Refrigerante do Grupo Heineken.', price: 7 },
+        { id: 'refri-lata', name: 'Refrigerante Lata 350ml', price: 7 },
+        { id: 'gt-ln', name: 'GT Long Neck', price: 12 },
+        { id: 'red-bull', name: 'Energético Red Bull', price: 12 },
+      ],
+    },
+  ],
+  eventos: [
+    { titulo: 'Noite dos Clássicos', quando: '14 de novembro · 20h', desc: 'O melhor dos anos 70, 80 e 90 com a Banda Euterpe.' },
+    { titulo: 'Sabadão com o Chefe', quando: '24 de outubro e 7 de novembro · 20h', desc: 'César Muniz com forró, MPB, seresta e muita diversão.' },
+    { titulo: 'Boteco da Paulinha', quando: '19 de setembro', desc: 'Noite de boteco com a Paulinha no palco.' },
+  ],
+};
